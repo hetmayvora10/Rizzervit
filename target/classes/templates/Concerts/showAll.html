@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/jpg" href="/img/website-logo.png">
+    <title>Concerts</title>
+    <link th:href="@{/css/showAllConcerts.css}" rel="stylesheet">
+</head>
+<body>
+    <main>
+        <h1>CONCERTS</h1>
+
+        <div class="rizzy-searchbar">
+            <form action="/search/concert" method="post">
+                <input type="text" name="query" placeholder="Search...">
+                <button type="submit">Search</button> <!-- this will take the user to the search page -->
+                <div class="search"></div>
+        </div>
+    </form>
+
+    
+
+        <div class = "filter-checkbox">
+            <label><input type = "checkbox" class = "genre-filter" value = "Recital"> Recital </label>
+            <label><input type = "checkbox" class = "genre-filter" value = "Opera"> Opera </label>
+            <label><input type = "checkbox" class = "genre-filter" value = "Jazz"> Jazz </label>
+            <label><input type = "checkbox" class = "genre-filter" value = "Rock"> Rock </label>
+            <label><input type = "checkbox" class = "genre-filter" value = "Classical"> Classical </label>
+            <label><input type = "checkbox" class = "genre-filter" value = "Pop"> Pop </label>
+
+        </div>
+
+        <div class="fade-in fade-in-delayed-2">
+            <!-- will have the filter for something else -->
+
+            <!-- maybe a date thing??? -->
+
+            <ul class="concert-list">
+                <li th:each="concert : ${co}" class="concert-item" 
+                    th:data-name="${concert.name}" 
+                    th:data-date="${concert.date}" 
+                    th:data-time="${concert.time}" 
+                    th:data-location="${concert.location}" 
+                    th:data-description="${concert.description}" 
+                    th:data-rating="${concert.rating}">
+                    <a th:href="@{'/concerts/' + ${concert.name}}" style="text-decoration: none; color: inherit;"> <!-- placing an anchor tag inside every concert. WILL DO THIS -->
+                        <!-- this will get all the details of the concerts -->
+                        <!-- this is done because i don't want to show all the details on this page -->
+                        <!-- th:data-'anything' is required as it is a thymeleaf expression and th is required to extract the text -->
+
+                        
+                        <img th:src="${concert.imageurl}" alt="Concert Poster" class="concert-poster">
+                        <div class="concert-details">
+                            <div class="concert-name" th:text="${concert.name}"></div>
+                            <div><span>Date: </span><span class="concert-date" th:text="${concert.date}"></span></div>
+                            <div><span>Rating: </span><span th:text="${concert.rating}"></span></div>
+                            <div><span>Location: </span><span th:text="${concert.location}"></span></div>
+                        </div>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const genreFilters = document.querySelectorAll('.genre-filter');
+            const sportItems = document.querySelectorAll('.concert-item');
+    
+            genreFilters.forEach(filter => {
+                filter.addEventListener('change', () => {
+                    const selectedNames = Array.from(genreFilters)
+                        .filter(checkbox => checkbox.checked)
+                        .map(checkbox => checkbox.value.toLowerCase());
+    
+                    sportItems.forEach(item => {
+                        const name = item.getAttribute('concert-name').toLowerCase();
+                        if (selectedNames.length === 0 || selectedNames.includes(name)) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

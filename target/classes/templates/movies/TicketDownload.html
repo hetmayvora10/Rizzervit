@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Download Ticket</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #000000, #ff0000);
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            animation: backgroundAnimation 10s infinite alternate;
+        }
+
+        @keyframes backgroundAnimation {
+            0% {
+                background: linear-gradient(135deg, #000000, #ff0000);
+            }
+            50% {
+                background: linear-gradient(135deg, #ff0000, #000000);
+            }
+            100% {
+                background: linear-gradient(135deg, #000000, #ff0000);
+            }
+        }
+
+        .container {
+            text-align: center;
+            background-color: rgba(0, 0, 0, 0.8);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+            animation: containerAnimation 1s ease-in-out;
+        }
+
+        @keyframes containerAnimation {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .button {
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s, transform 0.3s;
+            margin: 10px;
+            display: inline-block;
+        }
+
+        .button:hover {
+            background-color: #0056b3;
+            transform: scale(1.05);
+        }
+
+        .nav-buttons {
+            margin-top: 20px;
+        }
+
+        .nav-buttons .button {
+            background-color: #28a745;
+        }
+
+        .nav-buttons .button:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Download Your Ticket</h1>
+        <a th:href="@{'/movies/ticket?movieName=' + ${movieName} + '&quantity=' + ${quantity} + '&seats=' + ${seats} + '&totalCost=' + ${totalCost} + '&userName=' + ${userName}}" class="button">Download Ticket</a>
+        <div class="nav-buttons">
+            <a href="/" class="button">Home</a>
+            <a href="/movies/showAll" class="button">All Movies</a>
+            <a href="/concerts/showAll" class="button">All Concerts</a>
+            <a href="/sports/showAll" class="button">All Sports</a>
+            <a href="/contact" class="button">Contact Us</a>    
+        </div>
+    </div>
+</body>
+</html>

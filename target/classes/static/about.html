@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us</title>
+    <link rel="stylesheet" href="css/aboutStyle.css">
+    
+</head>
+<body>
+    
+    <div class="header">
+    <nav>
+        <div class="navbar">
+          <div class="container nav-container">
+              <input class="checkbox" type="checkbox" name="" id="" />
+              <div class="hamburger-lines">
+                <span class="line line1"></span>
+                <span class="line line2"></span>
+                <span class="line line3"></span>
+              </div>  
+            </div>
+            <h1 class="Aboutus" >About US</h1>
+            </div>
+        </nav>
+            
+            </div>
+        
+        <div id="myOverlay" class="overlay">
+            <div class="overlay-content">
+            <a href="/user/account">Account</a>  
+            <a href="/home">Home</a>
+            <a href="/movies/showall">Movies</a>
+            <a href="/concerts/showall">Concerts</a>
+            <a href="/sports/showall">sports</a>
+            <form action="/user/logoutUser" method="post" th:if="${emailUsername != null}">
+                <button class="log1" type="submit">LOGOUT</button>
+            </form> 
+            </div>
+            </div>
+        
+
+    <main>
+
+        <div>
+            <div class="background-animation">
+            <p>
+                <h1>RizzervIT team members </h1>
+            </p>
+        </div>
+
+
+        <!-- Team Members -->
+        <section id="team-members">
+            <div class="team-grid">
+                <div class="team-member">
+                    <img src="https://cdn.discordapp.com/avatars/841372962966732800/9dd834aa1785497c30fbde8d0db70cbd?size=1024" hieght="50px" width="50px" alt="Member 1">
+                    <h3>Candy.exe 
+                        {FullStack}
+                    </h3>
+                    <p>Meet Ansh, a self-proclaimed coding genius and pro gamer with a passion for all things tech. When they're not diving into the depths of code, optimizing 
+                        algorithms, or building the next big thing, you'll find them immersed in epic gaming adventures. They thrive on problem-solving, whether it's squashing 
+                        bugs or defeating the final boss in their favorite RPG. </p>
+                </div>
+                <div class="team-member">
+                    <img src="https://cdn.discordapp.com/avatars/1138702986810499072/36408fadd35d4df6b5ccee58de5e41be?size=1024" alt="Member 2">
+                    <h3>kxxbir {FullStack}</h3>
+                    <p>Meet kabir, a dynamic team leader with a proven talent for project management and driving success. With a natural ability to inspire and organize, they 
+                        excel at turning ideas into actionable plans and delivering results on time. Known for their clear communication and strategic thinking, kabir ensures 
+                        every team member feels empowered and aligned toward shared goals. </p>
+                </div>
+                <div class="team-member">
+                    <img src="https://cdn.discordapp.com/avatars/739435910487212042/3ef474880cd1b40e1e6f3f8baa33fae9?size=1024" alt="Member 3">
+                    <h3>Erfan {Backend Dev}</h3>
+                    <p>Meet Erfan, a highly skilled backend developer from Iran with a passion for crafting robust and efficient server-side solutions. With expertise in
+                         databases, APIs, and scalable architectures, they ensure every application they touch runs like a well-oiled machine. Their deep understanding of backend
+                          technologies, paired with a commitment to clean and secure code, makes them an invaluable asset to any development team.</p>
+                </div>
+                <div class="team-member">
+                    <img src="https://cdn.discordapp.com/avatars/1283674697019686977/d2b079634f985920f23365bf11cab4a2?size=1024" alt="Member 4">
+                    <h3>Jassa_47 {Backend dev}</h3>
+                    <p>Meet Akaal, a dedicated backend developer who thrives in the quiet, focused hours of the night. With a knack for designing efficient server-side systems, 
+                        they bring precision and expertise to every line of code they write. Their preference for night shifts isn’t just about timing—it’s when their creativity 
+                        and problem-solving skills are at their peak.e. For Akaal , the late-night hours are when innovation meets productivity, and great ideas come to life.</p>
+                </div>
+                <div class="team-member">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS9AkE85ydW4UO8Ah6_OeEMeHuk7Y6JLpAllQ&s" alt="Member 5">
+                    <h3>Hetmay {FrontEnd Dev}</h3>
+                    <p>Meet Hetmay, a front-end developer who brings dedication and steady effort to every project they work on. They consider themselves a design guru, because
+                         they have a solid grasp of the fundamentals and a commitment to delivering functional and user-friendly interfaces. Known for their willingness to learn and 
+                         improve, Hetmay consistently contributes reliable code and collaborates effectively with team members.  </p>
+                </div>
+                <div class="team-member">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS9AkE85ydW4UO8Ah6_OeEMeHuk7Y6JLpAllQ&s" alt="Member 6">
+                    <h3>Bhavya {frontend Dev}</h3>
+                    <p>Meet Bhavya, a talented front-end developer with an eye for detail and a passion for creating stunning, user-friendly interfaces. With a strong command of modern 
+                        front-end technologies, she effortlessly blends design and functionality to craft seamless web experiences. Known for her creativity and precision, Bhavya excels 
+                        at bringing ideas to life with clean, responsive, and intuitive designs. Her collaborative spirit and dedication make her a key asset in any project. </p>
+                </div>
+            </div>
+
+            <div class="back-button"></div>
+            <a href="/presentation">
+                <button type="button">Back to Thank You Page</button>
+            </a>
+        </div>
+
+
+        </section>
+    </main>
+    <script defer src="js/aboutscript.js"></script>
+</body>
+</html>

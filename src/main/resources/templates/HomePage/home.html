@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RizzervIt</title>
+    <link rel="icon" type ="image/jpg" href="img/website-logo.png">
+    <link th:href="@{/css/homeStyle.css}" rel="stylesheet">
+    <style>
+        #map {
+            z-index: 999;
+            justify-content: center;
+            padding: 25px;
+            height: 400px; /* Set a height for the map */
+            width: 750px;
+            border-radius: 15px;   /* Set the width to fill the container */
+        }
+        #location{
+                display: flex;
+                font-size: 15px;
+                font-family: 'MyCustomFont';
+                align-items: center;
+                border-radius: 15px;
+                padding: 5px;
+                width: 600px;
+                border-width: 1px;
+                border-color: rgb(255,0,72);
+        }
+    </style>
+</head>
+<body>
+    <div id="modal" class="modal">
+        <div class="modal-content">
+          <div id="map"></div>
+            <div class="location_search">
+              <input id="location" type="text" placeholder="Selected location">
+                <button class="location_search_btn">Select</button>
+                <button id= "showTheaterList" class="location_search_btn">NearMe</button>
+              
+            </div>
+        </div>
+      </div>
+
+      <div id="travel-modal" class="travel-modal">
+        <div class="travel-modal-content">
+          <span class="close-travel-modal" onclick="document.getElementById('travel-modal').style.display='none';">&times;</span>
+          <h3>Travel Times</h3>
+          <ul>
+            <li>
+              <strong>Car</strong>
+              <span id="car-time">Loading...</span>
+            </li>
+            <li>
+              <strong>Walking</strong>
+              <span id="walking-time">Loading...</span>
+            </li>
+            <li>
+              <strong>Transit</strong>
+              <span id="transit-time">Loading...</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      
+
+      
+    
+      <div id="modal2" class="modal2">
+      <div class="modal-content2">
+        <div class="theater-list-heading">Theaters Near You</div>
+        <div class="No-theater-Found">No theater Found Near You</div>
+        <ul class="theater-list">
+            <li th:each="theater : ${th}" class="theater-item">
+                    <button class="theater-name" th:text="${theater.name}" th:id="'theater-' + ${theater.city}"> </button>
+            </li>
+
+        </div>
+
+      </div>
+
+      <div id="modal3" class="modal3">
+        <div class="modal-content3">
+            <div class="theater-info-heading"></div>
+            <div class="theater-details">
+                <img src='' class="theater-info-image">
+                <div class="theater-details-text">
+            <div class="theater-info-location"></div>
+            <div class="theater-info-Tags"></div>
+            
+        </div>
+        <button id="show-on-map-button" class="theater-info-buttons">Get Directions</button>
+
+            </div>
+        </div>
+      </div>
+
+      <div id="modal4" class="modal4">
+        <div class="modal-content4"><div class="theateradd-box">
+                <button class="close-btn" onclick="document.getElementById('modal4').style.display='none'">&times;</button>
+                <h1>Add a New Theater</h1>
+                <form action="/theaters/add" method="POST">
+                    <label for="theatername">Theater Name:</label>
+                    <input type="text" id="theatername" name="theatername" placeholder="Enter the theater name" required>
+    
+                    <label for="theaterlocation">Location:</label>
+                    <input type="text" id="theaterlocation" name="theaterlocation" placeholder="Enter the location" required>
+    
+                    <label for="theatercity">City:</label>
+                    <input type="text" id="theatercity" name="theatercity" placeholder="Enter the city" required>
+    
+                    <label for="theaterimageurl">Image URL:</label>
+                    <input type="text" id="theaterimageurl" name="theaterimageurl" placeholder="Enter the image URL" required>
+    
+                    <label for="theatertags">Tags:</label>
+                    <input type="text" id="theatertags" name="theatertags" placeholder="Enter tags, separated by commas" required>
+    
+                    <input type="submit" value="Add Theater">
+                </form>
+            </div>
+        </div>
+            
+    </div>
+
+    <div id="modal5" class="modal5">
+        <div class="modal-content5">
+            <div class="theateradd-box">
+                <button class="close-btn" onclick="document.getElementById('modal5').style.display='none'">&times;</button>
+                <h1>Add a New Movie</h1>
+                <form action="/movies/add" method="post">
+                    <label for="name">Movie Name:</label><br>
+                    <input type="text" id="name" name="name" placeholder="Enter the movie name" required><br><br>
+    
+                    <label for="releasedate">Release Date:</label><br>
+                    <input type="text" id="date" name="date" placeholder="YYYY-MM-DD" required><br><br>
+    
+                    <label for="rating">Rating:</label><br>
+                    <input type="number" id="rating" name="rating" placeholder="Enter the movie rating (1-10)" required><br><br>
+    
+                    <label for="imageurl">Image URL:</label><br>
+                    <input type="text" id="imageurl" name="imageurl" placeholder="Enter the image URL" required><br><br>
+    
+                    <label for="genre">Genre:</label><br>
+                    <input type="text" id="genre" name="genre" placeholder="e.g., Action, Drama" required><br><br>
+    
+            <label for="runtime">Run Time (in minutes):</label><br>
+            <input type="number" id="time" name="time" required><br><br>
+    
+            <label for="director">Director:</label><br>
+            <input type="text" id="director" name="director" required><br><br>
+    
+            <label for="actors">actors:</label><br>
+            <input type="text" id="actors" name="actors" required><br><br>
+    
+            <label for="description">Description:</label><br>
+            <textarea id="description" name="description" required></textarea><br><br>
+    
+            <label for="lang">Lang:</label><br>
+            <input type="text" id="lang" name="lang" required><br><br>
+            
+            <label for="trailerurl">Trailer URL:</label><br>
+            <input type="text" id="trailer" name="trailer" placeholder="Enter the trailer URL" required><br><br>
+    
+            <input type="submit" value="Add Movie">
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal6" class="modal6">
+        <div class="modal-content6">
+            <div class="theateradd-box">
+                <button class="close-btn" onclick="document.getElementById('modal6').style.display='none'">&times;</button>
+                <h1>Add a New Concert</h1>
+                <form action="/concerts/add" method="post">
+                    <label for="name">Concert Name:</label><br>
+                    <input type="text" id="name" name="name" placeholder="Enter the concert name" required><br><br>
+    
+                    <label for="date">Date:</label><br>
+                    <input type="text" id="date" name="date" placeholder="YYYY-MM-DD" required><br><br>
+    
+                    <label for="rating">Rating:</label><br>
+                    <input type="number" id="rating" name="rating" placeholder="Enter the movie rating (1-10)" required><br><br>
+    
+                    <label for="posterImageurl">Poster Image URL:</label><br>
+                    <input type="text" id="posterImageUrl" name="posterImageurl" placeholder="Enter the image URL" required><br><br>
+    
+    
+            <label for="runtime">Run Time (in minutes):</label><br>
+            <input type="number" id="time" name="time" required><br><br>
+    
+            <label for="description">About Band (or Artist):</label><br>
+            <textarea id="description" name="description" required></textarea><br><br>
+
+            <div class="theater-dropdown">
+                <label for="concertType">Concert Type:</label>
+                    <select id="concertType" name="concertType">
+                        <option value="Recital">Recital</option>
+                        <option value="Opera">Opera</option>
+                        <option value="Rock">Rock</option>
+                        <option value="Classical">Classical</option>
+                        <option value="Pop">Pop</option>
+                        <option value="Jazz">jazz</option>
+                        
+                    </select>
+            </div><br><br>
+    
+            
+            <label for="hoardingImageUrl">Hording Image URL:</label><br>
+            <input type="text" id="hoardingImageUrl" name="hoardingImageUrl" placeholder="Enter the hoarding URL" required><br><br>
+
+            <div class="theater-dropdown">
+                <label for="concertLocation">Select City:</label>
+                    <select id="concertLocation" name="concertLocation">
+                        <option value="Surrey">Surrey</option>
+                        <option value="Burnaby">Burnaby</option>
+                        <option value="Vancouver">Vancouver</option>
+                        <option value="Coquitlam">Coquitlam</option>
+                        <option value="Port Coquitlam">Port Coquitlam</option>
+                        <option value="Richmond">Richmond</option>
+                    </select>
+            </div><br><br>
+
+            <div class="theater-dropdown">
+                <label for="concertLocationTheater">Select Event location:</label>
+                    <select id="concertLocationTheater" name="concertLocationTheater">
+                    </select>
+            </div><br><br>
+    
+            <input type="submit" value="Add Concert">
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal7" class="modal7">
+        <div class="modal-content7">
+            <div class="theateradd-box">
+                <button class="close-btn" onclick="document.getElementById('modal7').style.display='none'">&times;</button>
+                <h1>Add a New Sport</h1>
+                <form action="/sports/add" method="post">
+                    <div class="theater-dropdown">
+                        <label for="sportname">Select Sport:</label>
+                            <select id="sportname" name="sportname">
+                                <option value="Football">Football</option>
+                                <option value="Cricket">Cricket</option>
+                                <option value="Basketball">Basketball</option>
+                                <option value="Table Tennies">Table Tennies</option>
+                                <option value="Badminton">Badminton</option>
+                                <option value="Boxing">Boxing</option>
+                            </select>
+                    </div>
+                    <label for="eventname">event name:</label><br>
+                    <input type="eventname" id="eventname" name="eventname" placeholder="Enter eventname" required><br><br>
+    
+                    <label for="team1">name of team 1:</label><br>
+                    <input type="text" id="team1" name="team1" placeholder="Enter the name of team 1" required><br><br>
+    
+                    <label for="team2">name of team 2:</label><br>
+                    <input type="text" id="team2" name="team2" placeholder="Enter the name of team 2" required><br><br>
+
+                    <label for="sportdescription">Date of the match:</label><br>
+                    <input type="text" id="sportdescription" name="sportdescription" placeholder="Describe sport" required><br><br>
+
+                    <label for="sporthoarding">Hording Image URL:</label><br>
+                    <input type="text" id="sporthoarding" name="sporthoarding" placeholder="Enter the hoarding URL" required><br><br>
+    
+                    <label for="imageurl">logo URL of teams:</label><br>
+                    <input type="text" id="imageurl" name="imageurl" placeholder="Enter the image URL of both teams" required><br><br>
+    
+                    <label for="releasedate">Date of the match:</label><br>
+                    <input type="text" id="date" name="date" placeholder="YYYY-MM-DD" required><br><br>
+
+                    <label for="time">Time:</label><br>
+                    <input type="text" id="time" name="time" placeholder="Enter time (ie. 22:00)" required><br><br>
+    
+                    <div class="theater-dropdown">
+                        <label for="sportlocation">Select City:</label>
+                            <select id="sportlocation" name="sportlocation">
+                                <option value="Surrey">Surrey</option>
+                                <option value="Burnaby">Burnaby</option>
+                                <option value="Vancouver">Vancouver</option>
+                                <option value="Coquitlam">Coquitlam</option>
+                                <option value="Port Coquitlam">Port Coquitlam</option>
+                                <option value="Richmond">Richmond</option>
+                            </select>
+                    </div>
+
+                    <div class="theater-dropdown">
+                        <label for="sportlocationselector">Select Event location:</label>
+                            <select id="sportlocationselector" name="sportlocationselector">
+                            </select>
+                    </div>
+    
+                    <div style="color:green;" >
+                        <p th:text="${errorMessage}" th:if="${errorMessage != null}" style="font-weight: bold; font-size: 18px;"></p>
+                    </div>
+    
+                    <input type="submit" value="Add Sport">
+                </form>
+            </div>
+        </div>
+    </div>
+    
+
+    <header>
+        <div class="top-bar">
+        
+            <div class="logo-container">
+                <a href="/home"><img src="img/website-logo.png" alt="RizzervIT Logo" class="main-logo"></a>
+            </div> 
+            <div class="container">
+                <button class="reg">LOCATION</button>
+                <button onclick="openNav()" class="log" th:if="${emailUsername != null}" >
+                    <!-- onclick="window.location.href='/user/account'" -->
+                    Hello, <span th:text="${emailUsername} "></span>
+                </button>
+                <!-- <button onclick="openNav()" class="open-btn">☰ Open Menu</button> -->
+
+                <!-- Overlay navigation bar -->
+                <div id="myOverlay" class="overlay">
+                <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">×</a>
+                <div class="overlay-content">
+                <a href="/user/account">Account</a>  
+                <a href="#services">Services</a>
+                <a href="/tickets">Tickets</a>
+                <a href="#services">Roll it</a>
+                <a href="#contact">Contact</a>
+                <form action="/user/logoutUser" method="post" th:if="${emailUsername != null}">
+                    <button class="log1" type="submit">LOGOUT</button>
+                </form> 
+                </div>
+                </div>
+
+                
+                
+                <button class="reg" th:if="${emailUsername == null}" onclick="window.location.href='/login.html'">LOG IN</button>
+
+                <!-- <form action="/user/logoutUser" method="post" th:if="${emailUsername != null}">
+                    <button class="log" type="submit">LOGOUT</button>
+                </form> -->
+
+                
+    
+            </div>
+        </div>
+        <div class=" fade-in fade-in-delayed-2">
+        <nav>
+            <ul>
+            <li ><a href="/movies/showAll">Movies</a></li>
+            <li><a href="/concerts/showAll">Concerts</a></li>
+            <li><a href="/sports/showAll">Sports</a></li>
+            <li><a href="/contactUs.html">Contact</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li th:if = "${isAdmin}"><a>Admin</a>
+                <ul>
+                    <li><a href="/users/showAll">All Users</a></li>
+                    <li id="addSportButton">ADD SPORTS</a></li>
+                    <li id="addConcertButton">ADD CONCERTS</a></li>
+                    <li id="addMovieButton">ADD MOVIES</li>
+                    <li id="addTheaterButton">ADD THEATERS</li>
+                    <li><a href="/admin/showMovies">DELETE MOVIE</a></li>
+                    <li><a href="/admin/showConcerts">DELETE CONCERT</a></li>
+                    <li><a href="/admin/showSports">DELETE SPORT</a></li>
+                </ul>
+            </li>
+            </ul>
+            
+        </nav>
+    </div>
+    </header>
+
+    <main>
+        <div class=" fade-in fade-in-delayed-3">
+        <div class="carousel-container">
+            <button class="prev-btn">&#10094;</button>
+            <div class="carousel">
+                <div id = "1"  class="carousel-item selected">
+                    <img src="img/add3.png" alt="Ad 1">
+                </div>
+                <div  id = "2" class="carousel-item">
+                    <img src="img/add1.png" alt="Ad 2">
+                </div>
+                <div id = "3" class="carousel-item">
+                    <img src="img/add2.jpg" alt="Ad 3">
+                </div>
+                <div id = "4" class="carousel-item">
+                    <img src="img/add4.jpg" alt="Ad 4">
+                </div>
+            </div>
+            <button class="next-btn">&#10095;</button>
+        </div>
+
+        <div class="NewRelease">
+        <div class ="NewReleaseHeading">
+            <h1>NEW RELEASES</h1>
+        </div>
+            <ul class="movie-list">
+                <li th:each="movie : ${mo}" class="movie-item">
+                    <a th:href="@{'/movies/' + ${movie.name}}" style="text-decoration: none; color: inherit;">
+                        <img th:src="${movie.imageurl}" alt="Movie Poster" class="movie-poster">
+                        <div class="movie-name" th:text="${movie.name}"></div>
+                        <div class="movie-details">
+                            <div><span>Genre: </span><span class="movie-genre" th:text="${movie.genre}"></span></div>
+                            <div><span>RunTime: </span><span th:text="${movie.time}"></span></div>
+                            <div><span>Rating: </span><span th:text="${movie.rating}"></span></div>
+                        </div>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+
+        <div class="scroll-in">
+
+            <div class="filler1">
+                <div class="bluebox">
+                    <div class="quote">"Get tickets to all your favourite movies, sports and concerts with the click of a button"</div>
+                    <div class="quotename">By : Team RizzervIT</div>
+                </div>
+                <img src="img/filler1Image.png" class="filler1Image">
+            </div>
+
+
+        <div class="NewRelease">
+            <div class ="NewReleaseHeading">
+                <h1>TOP RATED</h1>
+            </div>
+                <ul class="movie-list">
+                    <li th:each="movie : ${topRated}" class="movie-item">
+                        <a th:href="@{'/movies/' + ${movie.name}}" style="text-decoration: none; color: inherit;">
+                            <img th:src="${movie.imageurl}" alt="Movie Poster" class="movie-poster">
+                            <div class="movie-name" th:text="${movie.name}"></div>
+                            <div class="movie-details">
+                                <div><span>Genre: </span><span class="movie-genre" th:text="${movie.genre}"></span></div>
+                                <div><span>RunTime: </span><span th:text="${movie.time}"></span></div>
+                                <div><span>Rating: </span><span th:text="${movie.rating}"></span></div>
+                            </div>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+
+        <div class="NewRelease">
+            <div class ="NewReleaseHeading">
+                <h1>Border Gavaskar Trophy</h1>
+            </div>
+                <ul class="movie-list">
+                    <li th:each="sport : ${sports}" class="movie-item">
+                        <a th:href="@{'/sports/' + ${sport.description}}" style="text-decoration: none; color: inherit;">
+                            <img th:src="${sport.sportHoarding}" alt="Movie Poster" class="movie-poster">
+                            <div class="movie-name" th:text="${sport.name}"></div>
+                            <div class="movie-details">
+                                <div><span>Team 1: </span><span class="movie-genre" th:text="${sport.team1}"></span></div>
+                                <div><span>Team 2: </span><span th:text="${sport.team2}"></span></div>
+                                <div><span>Time: </span><span th:text="${sport.time}"></span></div>
+                            </div>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+
+            
+    </main>
+    <div class="scroll-in">
+    <footer>
+        <div class="footer-container">
+            <div class="ContactUs">
+                <h5>Got a show,event,activity, or a rizzy experience? Partner with us and get listed on RizzervIT! <button class="ContactUsBtn">Contact Us!</button></h5>
+                
+            </div>
+            <div class="Socials">
+                <ul class="footer-social">
+                    <li><a href="#0"><span class="icon"><img src="img/facebook.png"></span></a></li>
+                    <li><a href="#0"><span class="icon"><img src="img/Twitter.png"></span></a></li>
+                    <li><a href="#"><span class="icon"><img src="img/instagram.png"></span></a></li>
+                    <li><a href="#"><span class="icon"><img src="img/youtube.png"></span></a></li>
+                </ul>
+            </div>
+            <ul class="theater-list"></ul>
+    </footer>
+    </div>
+
+    <script src="/js/homescript.js"></script>
+      
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyA54N4G5xTXRCMoJD-hkzemGyYiLZ8A6-w&libraries=places,marker&callback=initMap" async defer></script>
+
+    
+</body>
+</html>

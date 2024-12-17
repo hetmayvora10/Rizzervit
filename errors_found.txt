@@ -1,0 +1,30 @@
+while making the database for the movies, i encountered a problem where i was using some reserved keywords
+and due to that i was not able to make the table. to overcome this i had to use some other words.
+the words that gave me a problem were -  'language' and 'cast' --- kss31
+
+i will have to make the MovieDetails.html a redirect. -- kss31
+
+
+user has to be logged in if wants to book movie -- this  is good
+but it shows error if tries to otherwise
+need to redirect the user to log in 
+
+
+sample commit to test 
+
+Sample commit Hetmay_new
+
+Sample Commit 2 Hetmay_new
+
+
+more things to do.
+1- ask for confrmation when deleting account. make the user type the pass again.
+2- have different functions for diff kinds of Bookings
+3- sign in with google
+
+tried to ad a general file for styling but dont have the time
+will try later
+
+
+
+

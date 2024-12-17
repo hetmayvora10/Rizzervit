@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Details</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #000000;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .movie-container {
+            text-align: center;
+            background-color: #000000;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(231, 15, 15, 0.578);
+        }
+
+        .movie-poster {
+            width: 100%;
+            max-width: 300px;
+            height: auto;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .movie-detail {
+            margin: 10px 0;
+            color: white;
+        }
+
+        .movie-detail span {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="movie-container">
+        <h1 id="movie-name"></h1>
+        <img id="movie-poster" class="movie-poster" alt="Movie Poster">
+        <div class="movie-detail"><span>Genre: </span><span id="movie-genre"></span></div>
+        <div class="movie-detail"><span>Time: </span><span id="movie-time"></span></div>
+        <div class="movie-detail"><span>Rating: </span><span id="movie-rating"></span></div>
+        <div class="movie-detail"><span>Release Date: </span><span id="movie-date"></span></div>
+        <div class="movie-detail"><span>Director: </span><span id="movie-director"></span></div>
+        <div class="movie-detail"><span>Actors: </span><span id="movie-actors"></span></div>
+        <div class="movie-detail"><span>Language: </span><span id="movie-lang"></span></div>
+        <div class="movie-detail"><span>Description: </span><span id="movie-description"></span></div>
+
+        
+    </div>
+</body>
+</html>

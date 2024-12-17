@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #000000;
+            color: #ffffff;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .confirmation-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: #1c1c1c;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        .confirmation-detail {
+            margin: 10px 0;
+        }
+
+        .back-button {
+            padding: 10px 20px;
+            background-color: #ff4500;
+            color: #ffffff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: transform 0.3s, background-color 0.3s;
+            font-family: Arial, sans-serif;
+            font-weight: 600;
+            margin-top: 20px;
+        }
+
+        .back-button:hover {
+            transform: scale(1.05);
+            background-color: #ff6347;
+        }
+    </style>
+</head>
+<body>
+    <div class="confirmation-container">
+        <h1>Booking Confirmation</h1>
+        <div class="confirmation-detail"><span>Time: </span><span th:text="${time}"></span></div>
+        <div class="confirmation-detail"><span>Location: </span><span th:text="${location}"></span></div>
+        <a href="/movies/showAll" class="back-button">Back to Movies</a>
+    </div>
+</body>
+</html>

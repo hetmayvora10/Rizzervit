@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Users</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #000;
+            color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding-top: 20px;
+            padding-left: 40px;
+            position: absolute;
+            left: 0px;
+            top: 0px;
+        }
+        .main-logo {
+            width: 150px;
+        }
+        .button-container {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .button-container a {
+            display: inline-block;
+            padding: 10px 20px;
+            margin: 5px;
+            background-color: #007bff;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+        .button-container a:hover {
+            background-color: #0056b3;
+            transform: scale(1.05);
+        }
+        main {
+            max-width: 1200px;
+            margin: 100px auto 0;
+            padding: 20px;
+            background-color: #333;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+            border-radius: 8px;
+            overflow-y: auto;
+            max-height: 80vh;
+        }
+        h1 {
+            text-align: center;
+            color: #fff;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .user-info {
+            background-color: #444;
+            padding: 15px;
+            margin: 20px;
+            border-radius: 5px;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            width: 400px;
+            word-wrap: break-word;
+            max-height: 250px; /* Set a max height for the user info box */
+            overflow-y: auto; /* Add a scrollbar if content exceeds max height */
+        }
+        .user-info span {
+            display: block;
+            margin: 5px 0;
+        }
+        .user-info span span {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="logo-container">
+        <a href="/home"><img src="/img/website-logo.png" alt="RizzervIT Logo" class="main-logo"></a>
+    </div>
+    <div class="button-container">
+        <a href="/home">Home</a>
+        <a href="/movies">Movies</a>
+        <a href="/concerts/showAll">Concerts</a>
+        <a href="/sports/showAll">Sports</a>
+    </div>
+    <main>
+        <h1>Users</h1>
+        <ul>
+            <li th:each="user : ${us}">
+                <div class="user-info">
+                    <span>Name: <span th:text="${user.name}"></span></span>
+                    <span>Email: <span th:text="${user.email}"></span></span>
+                    <span>Password: <span th:text="${user.password}"></span></span>
+                </div>
+            </li>
+        </ul>
+    </main>
+</body>
+</html>

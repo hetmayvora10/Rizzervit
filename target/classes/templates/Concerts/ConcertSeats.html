@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Seats</title>
+    <link rel="stylesheet" href="/css/concertSeats.css">
+</head>
+<body>
+    <div class="container">
+        <h1 class="heading">Select Seats for Concert</h1>
+        <div class="seating-chart">
+            <table>
+                <tr>
+                    <td><div class="seat" data-seat-number="A1">A1</div></td>
+                    <td><div class="seat unavailable" data-seat-number="A2">A2</div></td>
+                    <td><div class="seat" data-seat-number="A3">A3</div></td>
+                    <td><div class="seat" data-seat-number="A4">A4</div></td>
+                    <td><div class="seat unavailable" data-seat-number="A5">A5</div></td>
+                    <td><div class="seat" data-seat-number="A6">A6</div></td>
+                    <td><div class="seat" data-seat-number="A7">A7</div></td>
+                    <td><div class="seat unavailable" data-seat-number="A8">A8</div></td>
+                    <td><div class="seat" data-seat-number="A9">A9</div></td>
+                    <td><div class="seat" data-seat-number="A10">A10</div></td>
+                </tr>
+                <tr>
+                    <td><div class="seat" data-seat-number="B1">B1</div></td>
+                    <td><div class="seat" data-seat-number="B2">B2</div></td>
+                    <td><div class="seat unavailable" data-seat-number="B3">B3</div></td>
+                    <td><div class="seat" data-seat-number="B4">B4</div></td>
+                    <td><div class="seat" data-seat-number="B5">B5</div></td>
+                    <td><div class="seat unavailable" data-seat-number="B6">B6</div></td>
+                    <td><div class="seat" data-seat-number="B7">B7</div></td>
+                    <td><div class="seat" data-seat-number="B8">B8</div></td>
+                    <td><div class="seat unavailable" data-seat-number="B9">B9</div></td>
+                    <td><div class="seat" data-seat-number="B10">B10</div></td>
+                </tr>
+                <tr>
+                    <td><div class="seat unavailable" data-seat-number="C1">C1</div></td>
+                    <td><div class="seat" data-seat-number="C2">C2</div></td>
+                    <td><div class="seat" data-seat-number="C3">C3</div></td>
+                    <td><div class="seat unavailable" data-seat-number="C4">C4</div></td>
+                    <td><div class="seat" data-seat-number="C5">C5</div></td>
+                    <td><div class="seat" data-seat-number="C6">C6</div></td>
+                    <td><div class="seat unavailable" data-seat-number="C7">C7</div></td>
+                    <td><div class="seat" data-seat-number="C8">C8</div></td>
+                    <td><div class="seat" data-seat-number="C9">C9</div></td>
+                    <td><div class="seat unavailable" data-seat-number="C10">C10</div></td>
+                </tr>
+                <tr>
+                    <td><div class="seat" data-seat-number="D1">D1</div></td>
+                    <td><div class="seat unavailable" data-seat-number="D2">D2</div></td>
+                    <td><div class="seat" data-seat-number="D3">D3</div></td>
+                    <td><div class="seat" data-seat-number="D4">D4</div></td>
+                    <td><div class="seat unavailable" data-seat-number="D5">D5</div></td>
+                    <td><div class="seat" data-seat-number="D6">D6</div></td>
+                    <td><div class="seat unavailable" data-seat-number="D7">D7</div></td>
+                    <td><div class="seat" data-seat-number="D8">D8</div></td>
+                    <td><div class="seat" data-seat-number="D9">D9</div></td>
+                    <td><div class="seat unavailable" data-seat-number="D10">D10</div></td>
+                </tr>
+                <tr>
+                    <td><div class="seat" data-seat-number="E1">E1</div></td>
+                    <td><div class="seat" data-seat-number="E2">E2</div></td>
+                    <td><div class="seat unavailable" data-seat-number="E3">E3</div></td>
+                    <td><div class="seat" data-seat-number="E4">E4</div></td>
+                    <td><div class="seat" data-seat-number="E5">E5</div></td>
+                    <td><div class="seat unavailable" data-seat-number="E6">E6</div></td>
+                    <td><div class="seat" data-seat-number="E7">E7</div></td>
+                    <td><div class="seat" data-seat-number="E8">E8</div></td>
+                    <td><div class="seat" data-seat-number="E9">E9</div></td>
+                    <td><div class="seat" data-seat-number="E10">E10</div></td>
+                </tr>
+                <tr>
+                    <td><div class="seat unavailable" data-seat-number="F1">F1</div></td>
+                    <td><div class="seat" data-seat-number="F2">F2</div></td>
+                    <td><div class="seat" data-seat-number="F3">F3</div></td>
+                    <td><div class="seat unavailable" data-seat-number="F4">F4</div></td>
+                    <td><div class="seat" data-seat-number="F5">F5</div></td>
+                    <td><div class="seat" data-seat-number="F6">F6</div></td>
+                    <td><div class="seat unavailable" data-seat-number="F7">F7</div></td>
+                    <td><div class="seat" data-seat-number="F8">F8</div></td>
+                    <td><div class="seat" data-seat-number="F9">F9</div></td>
+                    <td><div class="seat" data-seat-number="F10">F10</div></td>
+                </tr>
+            </table>
+        </div>
+        <div class="actions">
+            <button class="button" id="confirmSelection">Confirm Selection</button>
+        </div>
+        <div class="legend">
+            <span class="available"></span> Available
+            <span class="selected"></span> Selected
+            <span class="unavailable"></span> Unavailable
+        </div>
+        <div class="total-cost">
+            Total Cost: $<span id="totalCost">0</span>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const seats = document.querySelectorAll('.seat');
+            const selectedSeats = new Set();
+            const seatCost = 20; // Cost per seat
+            const totalCostElement = document.getElementById('totalCost');
+            const quantityInput = window.opener.document.getElementById('quantity'); // Get the quantity input from the parent window
+            const maxSeats = parseInt(quantityInput.value); // Get the maximum number of seats from the quantity input
+
+            seats.forEach(seat => {
+                seat.addEventListener('click', () => {
+                    if (!seat.classList.contains('unavailable')) {
+                        if (seat.classList.contains('selected')) {
+                            seat.classList.remove('selected');
+                            selectedSeats.delete(seat.getAttribute('data-seat-number'));
+                        } else if (selectedSeats.size < maxSeats) {
+                            seat.classList.add('selected');
+                            selectedSeats.add(seat.getAttribute('data-seat-number'));
+                        } else {
+                            alert(`You can only select up to ${maxSeats} seats.`);
+                        }
+                        updateTotalCost();
+                    }
+                });
+            });
+
+            document.getElementById('confirmSelection').addEventListener('click', () => {
+                window.parent.postMessage(Array.from(selectedSeats).join(', '), window.location.origin);
+            });
+
+            function updateTotalCost() {
+                totalCostElement.textContent = selectedSeats.size * seatCost;
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+/* General Styles */
+body {
+    margin: 0;
+    font-family: 'Roboto', sans-serif;
+    background-image: url('/img/background 2.jpeg'); 
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+/* Signup Container */
+.signup-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+/* Signup Box */
+.signup-box {
+    background-color: rgba(0, 0, 0, 0.8); /* Semi-transparent black box for cinema feel */
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    text-align: center;
+    width: 400px;
+}
+
+/* Signup Box Header */
+.signup-box h1 {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.signup-box p {
+    margin-bottom: 30px;
+    font-size: 18px;
+}
+
+/* Form Labels */
+.signup-box label {
+    font-weight: bold;
+    font-size: 16px;
+    display: block;
+    text-align: left;
+    margin-bottom: 10px;
+}
+
+/* Input Fields */
+.signup-box input[type="name"],
+.signup-box input[type="email"],
+.signup-box input[type="password"],
+.signup-box input#name,
+.signup-box input#date,
+.signup-box input#rating,
+.signup-box input#imageurl,
+.signup-box input#genre,
+.signup-box input#time,
+.signup-box input#director,
+.signup-box input#actors,
+.signup-box input#lang,
+.signup-box textarea#description {
+    width: 350px;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    background-color: #f0f0f0;
+}
+
+/* Submit Button */
+.signup-box button {
+    background-color: #e50914; /* Netflix-style red button */
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    font-size: 18px;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 20px;
+    transition: background-color 0.3s ease;
+}
+
+.signup-box button:hover {
+    background-color: #b20710;
+}
+
+/* Sign In Link */
+.signin-link {
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.signin-link a {
+    color: #f39c12;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.signin-link a:hover {
+    text-decoration: underline;
+}

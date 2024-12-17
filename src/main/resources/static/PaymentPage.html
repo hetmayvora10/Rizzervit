@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Checkout Form</title>
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.5.0/css/all.css">
+    <style>
+    *{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+    }
+    
+    body {
+        background-image: url('https://imgur.com/GvGNa01.png');
+        background-repeat: no-repeat;
+        background-position: center;
+        background-attachment: fixed;
+        background-size: cover;
+        margin: 0 10px;
+        padding: 20px;
+        background-color: #121212; 
+    }
+    
+    .payment{
+        background-color: #272626;
+        max-width: 360px;
+        margin: 80px auto;
+        height: auto;
+        padding: 35px;
+        padding-top: 70px;
+        border-radius: 5px;
+        position: relative;
+    }
+    
+    .payment h2{
+        text-align: center;
+        letter-spacing: 2px;
+        margin-bottom: 40px;
+        color: #ff3366;
+    }
+    
+    .form .label{
+        display: block;
+        color: #ff3366;
+        margin-bottom: 6px;
+    }
+    
+    .form .input{
+        padding: 13px 0 13px 25px;
+        width: 100%;
+        text-align: center;
+        border: 2px solid #ff3366;
+        background-color: #121212;
+        border-radius: 5px;
+        letter-spacing: 1px;
+        word-wrap: 3px;
+        outline: none;
+        font-size: 16px;
+        color: #f4f4f9;
+    
+    }
+    
+    .form .input::placeholder{
+        color: #ffb3b3;
+        opacity: 0.5;
+        font-family: Arial, sans-serif;
+        font-size: 14px;
+        letter-spacing: 1px;
+    }
+    
+    .card-grp{
+    display: flex;
+    justify-content: space-between;
+    }
+    
+    .card-item{
+        width: 48%;
+    }
+    
+    .space{
+        margin-bottom: 20px;
+    }
+    
+    .icon-relative{
+        position: relative;
+    }
+    
+    .icon-relative .fas,
+    .icon-relative .far{
+        position: absolute;
+        bottom: 15px;
+        left: 15px;
+        font-size: 15px;
+        color: #ff3366;
+    }
+    
+    .btn{
+        margin-top: 40px;
+        background-color: #ff3366;
+        padding: 12px;
+        width: 100%;
+        text-align: center;
+        color: #f4f4f9;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    
+    .confirmation-message {
+        display: none; /*Hidden by default*/
+        margin-top: 20px;
+        text-align: center;
+        color: #28a745;  /*Green confirmation message*/
+        font-size: 16px;
+    }
+    
+    @media screen and (max-width: 420px){
+        .card-grp{
+            flex-direction: column;
+        }
+        .card-item{
+            width: 100%;
+            margin-bottom: 20px;
+        }
+    
+        .btn{
+            margin-top: 20px;
+        }
+    }
+    
+    </style>
+</head>
+<body>
+
+<div class="wrapper">
+    <div class="payment">
+        <h2>Payment Gateway</h2>
+
+        <form id="payment-form" class="form"> <!--Added form tag -->
+            <div class="card space icon-relative">
+                <label class="label">Card holder:</label>
+                <input type="text" class="input" name="card_holder" placeholder="John Smith">
+                <i class="fas fa-user"></i>
+            </div>
+            <div class="card space icon-relative">
+                <label class="label">Card number:</label>
+                <input type="text" class="input" name="card_number" placeholder="Card Number" data-mask="0000 0000 0000 0000">
+                <i class="far fa-credit-card"></i>
+            </div>
+            <div class="card-grp space">
+                <div class="card-item icon-relative">
+                    <label class="label">Expiry date:</label>
+                    <input type="text" class="input" name="expiry_date" placeholder="00 / 00" data-mask="00 / 00">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <div class="card-item icon-relative">
+                    <label class="label">CVC:</label>
+                    <input type="text" class="input" name="cvc" placeholder="000" data-mask="000">
+                    <i class="fas fa-lock"></i>
+                </div>
+            </div>
+            <button type="submit" class="btn">Confirm Payment</button>
+        </form>
+
+        <div id="confirmation-message" class="confirmation-message" style="display: none;">
+            Payment confirmed! Thank you.
+        </div>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.15/jquery.mask.min.js"></script>
+
+<script>
+    document.getElementById('payment-form').addEventListener('submit', function(event) {
+        event.preventDefault(); // Prevents form from actually submitting
+        console.log("Form submitted"); // Debug: Check if function is triggered
+
+        const confirmationMessage = document.getElementById('confirmation-message');
+        if (confirmationMessage) {
+            console.log("Displaying confirmation message"); // Debug: Check if message element exists
+            confirmationMessage.style.display = 'block';
+
+            setTimeout(() => {
+                confirmationMessage.style.display = 'none';
+                console.log("Hiding confirmation message"); // Debug: Check if timeout works
+            }, 3000);
+        } else {
+            console.error("Confirmation message element not found");
+        }
+
+        const form = document.getElementById('payment-form');
+        if (form) {
+            console.log("Resetting form"); 
+            form.reset();
+        } else {
+            console.error("Form element not found");
+        }
+    });
+</script>
+
+</body>
+</html>

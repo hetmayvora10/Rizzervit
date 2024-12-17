@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type ="image/jpg" href="img/website-logo.png">
+    <title>Movies</title>
+    <link th:href="@{/css/style.css}" rel="stylesheet">
+</head>
+<body>
+    <main>
+
+            <h1>MOVIES</h1>
+
+            <div class="rizzy-searchbar">
+                <form action = "/search/movie" method = "post">
+                <input type="text" name = "query" placeholder="Search...">
+                <button type = "submit">Search </button> <!-- this will take the user to the search page -->
+                <div class = "search"></div>
+              </div>
+            </form>
+
+        
+
+            <div class = "filter-checkbox">
+                <label><input type = "checkbox" class = "genre-filter" value = "Action"> Action </label>
+                <label><input type = "checkbox" class = "genre-filter" value = "Comedy"> Comedy </label>
+                <label><input type = "checkbox" class = "genre-filter" value = "Thriller"> Thriller </label>
+                <label><input type = "checkbox" class = "genre-filter" value = "Adventure"> Adventure </label>
+                <label><input type = "checkbox" class = "genre-filter" value = "Horror-Comedy"> Horror-Comedy </label>
+                </div>
+
+            
+            
+
+            
+            <ul class="movie-list fade-in fade-in-delayed-2">
+                <li th:each="movie : ${mo}" class="movie-item" 
+                th:data-name = "${movie.name}" 
+                th:data-genre = "${movie.genre}" 
+                th:data-time = "${movie.time}" 
+                th:data-rating = "${movie.rating}" 
+                th:data-date = "${movie.date}" 
+                th:data-director = "${movie.director}" 
+                th:data-actors = "${movie.actors}" 
+                th:data-lang = "${movie.lang}" 
+                th:data-description = "${movie.description}">
+                <a th:href="@{'/movies/' + ${movie.name}}" style="text-decoration: none; color: inherit;"> <!-- placing an anchor tag inside every movie -->
+                    <!-- this will get all the details of the movies -->
+                    <!-- this is done because i dont want to show all the details in this page -->
+                    <!-- th:data-'anything' is required as it is a thymeleaf expression and th is required to extract the text -->
+
+
+                    <!-- <div class="movie-name" th:text="${movie.name}"></div> -->
+                    <img th:src="${movie.imageurl}" alt="Movie Poster" class="movie-poster">
+                    <div class="movie-details">
+                        <div><span>Genre: </span><span class="movie-genre" th:text="${movie.genre}"></span></div>
+                        <div><span>RunTime: </span><span th:text="${movie.time}"></span></div>
+                        <div><span>Rating: </span><span th:text="${movie.rating}"></span></div>
+                        <!-- only showing these attributes -->
+                </li>
+            </ul>
+        </div>
+    </main>
+    <script src="/js/ShowAllMovies.js"></script>
+</body>
+</html>

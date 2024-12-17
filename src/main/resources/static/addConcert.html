@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Movie - BookMySeat</title>
+    <meta name="description" content="Add a new movie to BookMySeat.">
+    <link rel="stylesheet" href="css/signin-upStyle.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+<body style="height: 200vh;">
+    <div class="signup-container">
+        <div class="signup-box">
+            <h1>Add a New Movie</h1>
+            <form action="/concerts/add" method="post">
+                <label for="name">Concert Name:</label><br>
+                <input type="text" id="name" name="name" placeholder="Enter the concert name" required><br><br>
+
+                <label for="date">Date:</label><br>
+                <input type="text" id="date" name="date" placeholder="YYYY-MM-DD" required><br><br>
+
+                <label for="rating">Rating:</label><br>
+                <input type="number" id="rating" name="rating" placeholder="Enter the movie rating (1-10)" required><br><br>
+
+                <label for="imageurl">Image URL:</label><br>
+                <input type="text" id="imageurl" name="imageurl" placeholder="Enter the image URL" required><br><br>
+
+
+        <label for="runtime">Run Time (in minutes):</label><br>
+        <input type="number" id="time" name="time" required><br><br>
+
+        <label for="location">Location</label><br>
+        <input type="text" id="location" name="location" required><br><br>
+
+    
+        <label for="description">Description:</label><br>
+        <textarea id="description" name="description" required></textarea><br><br>
+
+        
+        <label for="trailerurl">Trailer URL:</label><br>
+        <input type="text" id="trailerurl" name="trailerurl" placeholder="Enter the trailer URL" required><br><br>
+
+        <input type="submit" value="Add Concert">
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>

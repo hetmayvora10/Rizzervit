@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Sports</title>
+    <link th:href="@{/css/sportStyle.css}" rel="stylesheet">
+
+</head>
+<body>
+    <main>
+
+        <h1>SportS</h1>
+        
+        <div class="logo-container">
+            <a href="/home"><img src="/img/website-logo.png" alt="RizzervIT Logo" class="main-logo"></a>
+        </div> 
+
+        <div class="rizzy-searchbar">
+            <form action = "/search/Sport" method = "post">
+            <input type="text" name = "query" placeholder="Search...">
+            <button type = "submit">Search </button> <!-- this will take the user to the search page -->
+            <div class = "search"></div>
+         
+        </form>
+    </div>
+
+    
+
+        <div class = "filter-checkbox" id = "filter-checkbox">
+            <label><input type = "checkbox" class = "genre-filter" value = "Football"> Football </label>
+            <label><input type = "checkbox" class = "genre-filter" value = "Cricket"> Cricket </label>
+            <label><input type = "checkbox" class = "genre-filter" value = "Basketball"> Basketball </label>
+            <label><input type = "checkbox" class = "genre-filter" value = "Table Tennies"> Table Tennies </label>
+            <label><input type = "checkbox" class = "genre-filter" value = "Badminton"> Badminton </label>
+            <label><input type = "checkbox" class = "genre-filter" value = "Boxing"> Boxing </label>
+            </div>
+        
+        <ul class="Sport-list fade-in-delayed-2">
+            <li th:each="Sport : ${sp}" class="Sport-item" 
+            th:data-name="${Sport.name}"
+            th:data-date="${Sport.date}"
+            th:data-logo="${Sport.logo}"
+            th:data-time="${Sport.time}"
+            th:data-team1="${Sport.team1}"
+            th:data-team2="${Sport.team2}"
+            th:data-location="${Sport.location}"
+            th:data-theater="${Sport.theater}"
+            th:data-sportHoarding="${Sport.sportHoarding}"
+            th:data-description = "${Sport.description}"
+            >
+            <a th:href="@{'/sports/' + ${Sport.description}}" style="text-decoration: none; color: inherit;">
+
+
+                <div class="Sport-name" th:text="${Sport.name}"></div> 
+                 <img th:src="${Sport.logo}" alt="Sport Poster" class="Sport-poster">
+                <div class="Sport-details">
+                    <div><span>Genre: </span><span class="Sport-genre" th:text="${Sport.name}"></span></div>
+                    <div><span>RunTime: </span><span th:text="${Sport.time}"></span></div>
+                   
+            </li>
+        </ul>
+</main>
+
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const genreFilters = document.querySelectorAll('.genre-filter');
+        const sportItems = document.querySelectorAll('.Sport-item');
+
+        genreFilters.forEach(filter => {
+            filter.addEventListener('change', () => {
+                const selectedNames = Array.from(genreFilters)
+                    .filter(checkbox => checkbox.checked)
+                    .map(checkbox => checkbox.value.toLowerCase());
+
+                sportItems.forEach(item => {
+                    const name = item.getAttribute('data-name').toLowerCase();
+                    if (selectedNames.length === 0 || selectedNames.includes(name)) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+    });
+</script>
+
+
+</script>
+
+
+    
+</body>
+</html>

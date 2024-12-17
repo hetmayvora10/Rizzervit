@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>No Movie Found</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #000;
+            color: #fff;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+        .container {
+            text-align: center;
+            animation: fadeIn 2s ease-in-out;
+        }
+        h1 {
+            font-size: 3em;
+            margin: 0;
+            animation: bounce 2s infinite;
+            color: #ff6347; /* Tomato color */
+            text-shadow: 0 0 10px rgba(255, 99, 71, 0.7);
+        }
+        p {
+            font-size: 1.5em;
+            margin: 10px 0;
+            animation: fadeIn 3s ease-in-out;
+            color: #87ceeb; /* SkyBlue color */
+            text-shadow: 0 0 10px rgba(135, 206, 235, 0.7);
+        }
+        .redirecting {
+            font-size: 1em;
+            margin-top: 20px;
+            animation: pulse 1.5s infinite;
+            color: #32cd32; /* LimeGreen color */
+            text-shadow: 0 0 10px rgba(50, 205, 50, 0.7);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-30px); }
+            60% { transform: translateY(-15px); }
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>No Movie Found</h1>
+        <p>Redirecting to all movies...</p>
+        <div class="redirecting">Please wait...</div>
+    </div>
+    <script>
+        setTimeout(() => {
+            window.location.href = "/movies/showAll";
+        }, 5000); // ridercting after 5 secs 
+    </script>
+</body>
+</html>

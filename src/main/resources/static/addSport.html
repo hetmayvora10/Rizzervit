@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Sports - BookMySeat</title>
+    <meta name="description" content="Add a new Sport to BookMySeat.">
+    <link rel="stylesheet" href="/css/signin-upStyle.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+
+<body style="height: 200vh;">
+    <div class="signup-container">
+        <div class="signup-box">
+            <h1>Add a New Sport</h1>
+            <form action="/sports/add" method="post">
+                <label for="name">Sport Name:</label><br>
+                <input type="text" id="name" name="name" placeholder="Enter the Sport name (ie. football)" required><br><br>
+
+                <label for="team1">name of team 1:</label><br>
+                <input type="text" id="team1" name="team1" placeholder="Enter the name of team 1" required><br><br>
+
+                <label for="team2">name of team 2:</label><br>
+                <input type="text" id="team2" name="team2" placeholder="Enter the name of team 2" required><br><br>
+
+                <label for="imageurl">logo URL of teams:</label><br>
+                <input type="text" id="imageurl" name="imageurl" placeholder="Enter the image URL of both teams" required><br><br>
+
+                <label for="releasedate">Date of the match:</label><br>
+                <input type="text" id="date" name="date" placeholder="YYYY-MM-DD" required><br><br>
+
+                <label for="time">Time:</label><br>
+                <input type="text" id="time" name="time" placeholder="Enter time (ie. 22:00)" required><br><br>
+
+                <label for="Location">Location:</label><br>
+                <input type="text" id="Location" name="Location" placeholder="Enter the Location" required><br><br>
+
+                <div style="color:green;" >
+                    <p th:text="${errorMessage}" th:if="${errorMessage != null}" style="font-weight: bold; font-size: 18px;"></p>
+                </div>
+
+                <input type="submit" value="Add Sport">
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>

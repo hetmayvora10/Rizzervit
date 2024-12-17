@@ -1,0 +1,367 @@
+@font-face {
+    font-family: 'MyCustomFont';
+    src: url('fonts/joystixmonospace.otf') format('opentype');
+  }
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #000000;
+    color: #ffffff;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+h3 {
+    color: #ffffff;
+    margin-bottom: 1rem;
+}
+
+p {
+    margin: 10px;
+    color: white;
+    font-size: 20px;
+}
+
+/* Container Styling */
+form, table {
+    background-color: #000000;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin-bottom: 2rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead {
+    background-color: #ff0048;
+    color: #fff;
+}
+
+th, td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #000000;
+}
+
+button, input[type="submit"] {
+    background-color: #ff0048;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.3s ease;
+}
+
+button:hover, input[type="submit"]:hover {
+    background-color: #007bff;
+}
+
+input[type="text"], input[type="email"], input[type="password"],input[type="name"] {
+    width: calc(100% - 2rem);
+    padding: 0.75rem 1rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+    color: #ffffff;
+}
+
+/* Tables Styling */
+th {
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+td {
+    font-size: 0.95rem;
+}
+
+h3:first-of-type {
+    margin-top: 1.5rem;
+    font-size: 1.8rem;
+    text-align: center;
+    color: #34495e;
+}
+
+/* Utility Classes */
+div[style="color:green;"] p {
+    color: #27ae60 !important;
+    font-weight: bold;
+    margin-top: 1rem;
+}
+
+/* Button for Logout and Delete */
+input[type="submit"] {
+    width: 100%;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    form, table {
+        padding: 1rem;
+    }
+
+    input[type="text"], input[type="email"], input[type="password"] {
+        width: calc(100% - 1rem);
+    }
+
+    th, td {
+        padding: 0.75rem;
+    }
+}
+
+.header {
+
+    max-height: fit-content;
+
+    font-family:'MyCustomFont';
+    background-color: #ff0048;
+    border-bottom: 1px solid #333;
+}
+
+.container {
+    width: 35%;
+    justify-content: space-between;
+    align-items: center;
+
+  
+  }
+
+  
+  .navbar {
+    align-items: center;
+    font-family:'MyCustomFont';
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    background-color: #ff0048;
+    color: #ffffff;
+
+  }
+  
+  .nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 62px;
+  }
+  
+
+  
+  .navbar .nav-container li {
+    list-style: none;
+  }
+  
+  .navbar .nav-container a {
+    text-decoration: none;
+    color: #0a2738;
+    font-weight: 500;
+    font-size: 1.2rem;
+    padding: 0.7rem;
+  }
+  
+  .navbar .nav-container a:hover{
+      font-weight: bolder;
+  }
+  
+  .nav-container {
+    display: block;
+    position: relative;
+    height: 60px;
+  }
+  
+  .nav-container .checkbox {
+    position: absolute;
+    display: block;
+    height: 32px;
+    width: 32px;
+    top: 20px;
+    left: 20px;
+    z-index: 5;
+    opacity: 0;
+    cursor: pointer;
+  }
+  
+  .nav-container .hamburger-lines {
+    display: block;
+    height: 26px;
+    width: 32px;
+    position: absolute;
+    top: 17px;
+    left: 20px;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  
+  .nav-container .hamburger-lines .line {
+    display: block;
+    height: 4px;
+    width: 100%;
+    border-radius: 10px;                                                                                      
+    background: #ffffff;                                                                                      
+  }                                                                                      
+                                                                                        
+  .nav-container .hamburger-lines .line1 {                                                                                      
+    transform-origin: 0% 0%;                                                                                      
+    transition: transform 0.4s ease-in-out;                                                                                      
+  }                                                                                      
+                                                                                        
+  .nav-container .hamburger-lines .line2 {                                                                                      
+    transition: transform 0.2s ease-in-out;                                                                                      
+  }                                                                                      
+                                                                                        
+  .nav-container .hamburger-lines .line3 {                                                                                      
+    transform-origin: 0% 100%;                                                                                      
+    transition: transform 0.4s ease-in-out;                                                                                      
+  }                                                                                      
+                                                                                        
+                                                                                      
+                                                                                        
+  .logo {
+    position: absolute;
+    top: 5px;
+    right: 15px;
+    font-size: 1.2rem;
+    color: #0e2431;
+  }
+  
+  .nav-container input[type="checkbox"]:checked ~ .menu-items {
+    transform: translateX(0);
+  }
+  
+  .nav-container input[type="checkbox"]:checked ~ .hamburger-lines .line1 {
+    transform: rotate(45deg);
+  }
+  
+  .nav-container input[type="checkbox"]:checked ~ .hamburger-lines .line2 {
+    transform: scaleY(0);
+  }
+  
+  .nav-container input[type="checkbox"]:checked ~ .hamburger-lines .line3 {
+    transform: rotate(-45deg);
+  }
+  
+  .nav-container input[type="checkbox"]:checked ~ .logo{
+    display: none;
+  }
+
+  .overlay {
+    height: 100%; 
+    width: 0px; 
+    position: fixed;
+    top: 0;
+    right: 0;
+    background-color: rgba(0,0,0,0.9); 
+    overflow-x: hidden; 
+    transition: 0.5s; 
+    z-index: 1;
+  }
+  
+  .overlay-content {
+    position: relative;
+    top: 25%; 
+    width: 100%;
+    text-align: center;
+    margin-top: 30px;
+  }
+  
+  .overlay-content a {
+    font-family: 'MyCustomFont';
+    padding: 10px;
+    margin: 5px;
+    background-color: #ff0048;
+    text-decoration: none;
+    font-size: 36px;
+    color: white;
+    display: block;
+    transition: 0.3s;
+  }
+  
+
+  h1{
+    font-size: 40px;
+    display: flex;
+    color: white;
+    margin-right: 43.5%;
+    justify-content: space-between;
+  
+}
+
+#detailaccount
+{
+    margin: 10px;
+    color: white;
+    font-size: 25px;
+
+}
+
+
+.sectionHead1
+{
+    justify-content: center;
+  color:#ffffff;
+  margin: 20px;
+  display: flex;
+  font-size: 30px;
+  
+  min-width: 100%;
+}
+
+.sectionHead
+{
+  margin: 20px;
+  color: #ffffff;
+  display: flex;
+  font-size: 30px;
+  min-width: 100%;
+  margin: 20px;
+  border-radius: 10px;
+}
+
+.AccountDetails
+{
+    background-color: #ff004891;
+    border-radius:10px ;
+}
+
+
+.log1
+{
+  color: #EBECF1;
+  background-color: #ff0048;
+  margin: 20px;
+  padding: 10px;
+  font-family: 'MyCustomFont';
+  font-size: 15px;
+  border-radius: 10px;
+  border-style: solid;
+  border-color: #ff0048;
+}
+
+.log1:hover
+{
+  background-color: #007bff;
+  transform: scale(1.25);
+  border-color: #007bff;
+  
+}

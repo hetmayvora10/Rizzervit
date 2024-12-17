@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${movie.name} + ' Details'">Movie Details</title>
+    <link th:href="@{/css/moviedetail.css}" rel="stylesheet">
+        
+</head>
+<body>
+    <div class="fade-in fade-in-delayed-1">
+    <div class="movie-container">
+        <div class="logo-container">
+            <a href="/home"><img src="/img/website-logo.png" alt="RizzervIT Logo" class="main-logo"></a>
+        </div>
+        <div class="movie-trailer" id="movieTrailer">
+            <iframe width="560" height="315" th:src="'https://www.youtube.com/embed/' + ${movie.trailer}" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+
+        <div class="movie-header">
+            <img th:src="${movie.imageurl}" alt="Movie Poster" class="movie-poster" id="moviePoster">
+            <div class="movie-details">
+                <h1 th:text="${movie.name}">Movie Name</h1>
+                <div class="movie-detail"><span>Genre: </span><span th:text="${movie.genre}"></span></div>
+                <div class="movie-detail"><span>Time: </span><span th:text="${movie.time}"></span></div>
+                <div class="movie-detail"><span>Rating: </span><span th:text="${movie.rating}"></span></div>
+                <div class="movie-detail"><span>Director: </span><span th:text="${movie.director}"></span></div>
+                <div class="movie-detail"><span>Actors: </span><span th:text="${movie.actors}"></span></div>
+                <div class="movie-detail"><span>Description: </span><span th:text="${movie.description}"></span></div>
+                <div class="movie-detail"><span>Language: </span><span th:text="${movie.lang}"></span></div>
+
+                <form action="#" th:action="@{/movies/{name}(name=${movie.name})}" method="post">
+
+                
+                <div class="time-selection">
+                    <label for="time">Select Time:</label>
+                    <select id="time" name="time">
+                        <option value="9:00">9:00</option>
+                        <option value="12:00">12:00</option>
+                        <option value="15:00">15:00</option>
+                        <option value="18:00">18:00</option>
+                        <option value="21:00">21:00</option>
+                    </select>
+                </div>
+
+                <div class="date-selection">
+                    <label for="date">Select Date:</label>
+                    <input type="date" id="date" name="date" required>
+                </div>
+
+                <div class="quantity-selection">
+                    <label for="quantity">quantity:</label>
+                    <input type="number" id="quantity" name="quantity" placeholder="quantity" required readonly><br>
+                    <button type="button" id="ticketpopup" onclick="MyonClickFn()">How Many?</button>
+                </div>
+
+                <div class="steats-selection">
+                    <label for="seats">Select Seats:</label>
+                    <input type="text" id="seats" name="seats" placeholder="Seats" required readonly><br>
+                    <button type="button" id="selectSeatsButton" onclick="MyOnClickFn()">Select Seats</button>
+                </div>
+
+                <div class="location-dropdown">
+                    <label for="location">Select Location:</label>
+                        <select id="location" name="location">
+                            <option value="Surrey">Surrey</option>
+                            <option value="Burnaby">Burnaby</option>
+                            <option value="Vancouver">Vancouver</option>
+                            <option value="Coquitlam">Coquitlam</option>
+                            <option value="Port Coquitlam">Port Coquitlam</option>
+                            <option value="Richmond">Richmond</option>
+                        </select>
+                </div>
+
+                <div class="theater-dropdown">
+                    <label for="theaters">Select theater:</label>
+                        <select id="theaters" name="theater">
+                        </select>
+                </div>
+
+                <div style="color:green;">
+                    <p th:text="${errorMessage}" th:if="${errorMessage != null}"></p>
+                </div>
+                <div class="book-ticket">
+                    <button type="submit">Rizzervit</button>
+                </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+    <script src="/js/moviedetail.js"></script>
+
+</body>
+</html>
